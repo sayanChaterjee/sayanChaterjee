@@ -90,22 +90,12 @@ sayan@kgec:~$ █
 
 <div align="center">
 
-<img height="175" src="https://github-readme-stats.vercel.app/api?username=sayanChaterjee&show_icons=true&count_private=true&include_all_commits=true&hide_border=true&bg_color=000000&title_color=00FF9F&icon_color=FF2BD6&text_color=C9D1D9&ring_color=00FF9F" />
-<img height="175" src="https://github-readme-stats.vercel.app/api/top-langs/?username=sayanChaterjee&layout=compact&langs_count=8&hide_border=true&bg_color=000000&title_color=00FF9F&text_color=C9D1D9" />
+<img height="175" src="https://github-readme-stats-weld-six-62.vercel.app/api?username=sayanChaterjee&show_icons=true&count_private=true&include_all_commits=true&hide_border=true&bg_color=000000&title_color=00FF9F&icon_color=FF2BD6&text_color=C9D1D9&ring_color=00FF9F" />
+<img height="175" src="https://github-readme-stats-weld-six-62.vercel.app/api/top-langs/?username=sayanChaterjee&layout=compact&langs_count=8&hide_border=true&bg_color=000000&title_color=00FF9F&text_color=C9D1D9" />
 
 <img width="80%" src="https://github-readme-streak-stats.herokuapp.com/?user=sayanChaterjee&hide_border=true&background=000000&ring=00FF9F&fire=FF2BD6&currStreakNum=00FF9F&currStreakLabel=00FF9F&sideNums=FFFFFF&sideLabels=00E5FF&dates=8B949E&stroke=00FF9F" />
 
-<br/><br/>
-
-<img width="100%" src="https://github-readme-activity-graph.vercel.app/graph?username=sayanChaterjee&bg_color=000000&color=00FF9F&line=FF2BD6&point=00E5FF&area=true&area_color=FF2BD6&hide_border=true&title_color=00FF9F" />
-
-<br/>
-
-<img src="https://github-profile-trophy.vercel.app/?username=sayanChaterjee&theme=matrix&no-frame=true&no-bg=true&margin-w=6&row=1&column=7" />
-
 </div>
-
-<img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%">
 
 <!-- ═══════════════════════ 3D CONTRIBUTION CITY ═══════════════════════ -->
 <h2>
