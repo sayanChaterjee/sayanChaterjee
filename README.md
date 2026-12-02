@@ -103,7 +103,30 @@ sayan@kgec:~$ █
 </h2>
 
 <!-- 3D-START -->
-<img src="./profile-3d-contrib/profile-night-green.svg" alt="3D contribution city" width="100%" />
+<img src="./profile-3d-contrib/years/profile-night-green-2026.svg" alt="3D contributions 2026" width="100%" />
+
+<details>
+<summary><b>Past years</b></summary>
+
+<details>
+<summary>&nbsp;&nbsp;2025</summary>
+
+<img src="./profile-3d-contrib/years/profile-night-green-2025.svg" alt="3D contributions 2025" width="100%" />
+
+</details>
+<details>
+<summary>&nbsp;&nbsp;2024</summary>
+
+<img src="./profile-3d-contrib/years/profile-night-green-2024.svg" alt="3D contributions 2024" width="100%" />
+
+</details>
+<details>
+<summary>&nbsp;&nbsp;2023</summary>
+
+<img src="./profile-3d-contrib/years/profile-night-green-2023.svg" alt="3D contributions 2023" width="100%" />
+
+</details>
+</details>
 <!-- 3D-END -->
 
 <!-- ═══════════════════════ FOOTER ═══════════════════════ -->
