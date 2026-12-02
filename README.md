@@ -121,4 +121,4 @@ sayan@kgec:~$ █
   <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=16&duration=3000&pause=1000&color=FF2BD6&center=true&vCenter=true&width=500&lines=%3E+connection+closed.+thanks+for+visiting+%E2%9C%A8;%3E+%E2%AD%90+star+a+repo+if+you+like+it" />
 </div>
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:000000,50:0d1117,100:000000&height=60&section=footer" width="100%" />
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:00FF9F,50:00E5FF,100:FF2BD6&height=110&section=footer" width="100%" />
