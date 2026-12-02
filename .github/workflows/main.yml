@@ -1,31 +1,87 @@
 name: GitHub-Profile-3D-Contrib
 
 on:
-  schedule: # once a day at 18:00 UTC (23:30 IST)
-    - cron: "0 18 * * *"
+  schedule:
+    - cron: "0 18 * * *"      # daily refresh
   workflow_dispatch:
 
-permissions:
-  contents: write
+env:
+  YEARS_BACK: 4                # how many years to show (current + 3 previous)
 
 jobs:
-  build:
+  # 1) Work out the years, e.g. [2026, 2025, 2024, 2023]
+  setup:
     runs-on: ubuntu-latest
-    name: generate-github-profile-3d-contrib
+    outputs:
+      years: ${{ steps.range.outputs.years }}
     steps:
-      - uses: actions/checkout@v5
+      - id: range
+        run: |
+          NOW=$(TZ=Asia/Kolkata date +%Y)
+          YEARS=$(seq "$NOW" -1 $((NOW - YEARS_BACK + 1)) | jq -R 'tonumber' | jq -cs .)
+          echo "years=$YEARS" >> "$GITHUB_OUTPUT"
 
-      # Based on the example in yoshi389111/github-profile-3d-contrib (MIT License, (c) 2021 SATO Yoshiyuki)
-      - uses: yoshi389111/github-profile-3d-contrib@v0.9.3
+  # 2) Render one chart per year, in parallel
+  generate:
+    needs: setup
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        year: ${{ fromJson(needs.setup.outputs.years) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: yoshi389111/github-profile-3d-contrib@latest
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           USERNAME: ${{ github.repository_owner }}
+          YEAR: ${{ matrix.year }}
+      - run: |
+          mkdir -p out
+          cp profile-3d-contrib/profile-night-green.svg "out/profile-night-green-${{ matrix.year }}.svg"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: svg-${{ matrix.year }}
+          path: out/
 
+  # 3) Collect charts, rewrite the year sections in README, commit
+  commit:
+    needs: [setup, generate]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - run: rm -rf profile-3d-contrib/years
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: svg-*
+          merge-multiple: true
+          path: profile-3d-contrib/years
+      - name: Update README between markers
+        env:
+          YEARS: ${{ needs.setup.outputs.years }}
+        run: |
+          python3 - <<'EOF'
+          import json, os, re
+          years = sorted(json.loads(os.environ["YEARS"]), reverse=True)
+          img = lambda y: f'<img src="./profile-3d-contrib/years/profile-night-green-{y}.svg" alt="3D contributions {y}" width="100%" />'
+          current, past = years[0], years[1:]
+          parts = [img(current)]          # current year: always visible
+          if past:                        # older years: one collapsed section
+              parts.append("\n<details>\n<summary><b>Past years</b></summary>\n")
+              for y in past:
+                  parts.append(f"<details>\n<summary>&nbsp;&nbsp;{y}</summary>\n\n{img(y)}\n\n</details>")
+              parts.append("</details>")
+          body = "\n".join(parts)
+          s = open("README.md", encoding="utf-8").read()
+          s = re.sub(r"(<!-- 3D-START -->).*?(<!-- 3D-END -->)",
+                     lambda m: f"{m.group(1)}\n{body}\n{m.group(2)}", s, flags=re.S)
+          open("README.md", "w", encoding="utf-8").write(s)
+          EOF
       - name: Commit & Push
         run: |
           git config user.name github-actions
           git config user.email github-actions@github.com
           git add -A .
-          if git commit -m "generated 3D contribution graph"; then
-            git push
-          fi
+          git commit -m "3D contrib: ${{ needs.setup.outputs.years }}" || echo "no changes"
+          git push
