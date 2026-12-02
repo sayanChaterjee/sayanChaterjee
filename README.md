@@ -102,9 +102,9 @@ sayan@kgec:~$ █
   <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=24&duration=1&pause=99999&color=00FF9F&vCenter=true&width=500&height=35&lines=%24+render+--3d+contributions" />
 </h2>
 
-<div align="center">
-  <img src="./profile-3d-contrib/profile-night-green.svg" alt="3D contribution city" width="100%" />
-</div>
+<!-- 3D-START -->
+<img src="./profile-3d-contrib/profile-night-green.svg" alt="3D contribution city" width="100%" />
+<!-- 3D-END -->
 
 <!-- ═══════════════════════ FOOTER ═══════════════════════ -->
 <div align="center">
