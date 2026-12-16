@@ -11,7 +11,7 @@
 
 <a href="mailto:chatterjeesayan1009@gmail.com"><img src="https://img.shields.io/badge/-Gmail-000000?style=for-the-badge&logo=gmail&logoColor=00FF9F" /></a>
 <a href="https://shorturl.at/OYPnd"><img src="https://img.shields.io/badge/-LinkedIn-000000?style=for-the-badge&logo=linkedin&logoColor=00E5FF" /></a>
-<a href="https://devch-ashy.vercel.app"><img src="https://img.shields.io/badge/-Portfolio-000000?style=for-the-badge&logo=vercel&logoColor=FF2BD6" /></a>
+<a href="https://vs-code-portfolio-rho.vercel.app"><img src="https://img.shields.io/badge/-Portfolio-000000?style=for-the-badge&logo=vercel&logoColor=FF2BD6" /></a>
 <a href="https://github.com/sayanChaterjee"><img src="https://img.shields.io/badge/-GitHub-000000?style=for-the-badge&logo=github&logoColor=FFE600" /></a>
 <img src="https://komarev.com/ghpvc/?username=sayanChaterjee&label=VISITORS&color=000000&style=for-the-badge" />
 
